@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#455C36" />
+    <meta
+      name="description"
+      content="SOLID UPNVJ: cari teman lintas fakultas, chat, bikin grup, dan atur ketemuan."
+    />
+    <title>SOLID UPNVJ · Kenalan sama anak fakultas sebelah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #e8eae6;
+        --paper: #f7f7f3;
+        --ink: #3c3d37;
+        --ink-2: #5f6158;
+        --sage: #7c9473;
+        --forest: #455c36;
+        --deep: #01321c;
+        --coral: #d96868;
+        --cream: #ecdfcc;
+        --amber: #d49837;
+        --bd: 2px solid var(--ink);
+        --r: 14px;
+        --head: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+        --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.55 var(--body);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--head);
+        font-variation-settings: 'SOFT' 100, 'WONK' 1;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+      }
+      .wrap {
+        width: min(1080px, 100% - 40px);
+        margin-inline: auto;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border: var(--bd);
+        border-radius: 12px;
+        background: var(--coral);
+        color: var(--ink);
+        font: 700 15px var(--body);
+        text-decoration: none;
+        box-shadow: 0 4px 0 var(--ink);
+        transform: translateY(-4px);
+        transition: transform 0.08s, box-shadow 0.08s;
+      }
+      .btn:active {
+        transform: translateY(0);
+        box-shadow: 0 0 0 var(--ink);
+      }
+      .btn.paper {
+        background: var(--paper);
+      }
+      /* atas */
+      .top {
+        background: var(--forest);
+        color: var(--cream);
+        border-bottom: var(--bd);
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 14px;
+      }
+      .logo {
+        font: 900 28px var(--head);
+        text-decoration: none;
+      }
+      .logo b {
+        color: var(--coral);
+      }
+      .top nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .top nav a {
+        text-decoration: none;
+      }
+      .top nav a:not(.btn):hover {
+        text-decoration: underline;
+      }
+      .top .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        box-shadow: 0 3px 0 var(--ink);
+        transform: translateY(-3px);
+      }
+      /* hero */
+      .hero {
+        background: var(--forest);
+        color: var(--cream);
+        padding: 56px 0 72px;
+        border-bottom: var(--bd);
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #c9d6bf;
+        margin-bottom: 14px;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 6.4vw, 72px);
+        font-weight: 900;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--amber);
+      }
+      .hero p.lead {
+        margin-top: 18px;
+        font-size: 18px;
+        max-width: 46ch;
+        color: #e4ddcc;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .crew {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .crew li {
+        background: var(--cream);
+        border: var(--bd);
+        border-radius: 20px;
+        padding: 10px 10px 12px;
+        box-shadow: 0 5px 0 var(--ink);
+        color: var(--ink);
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .crew li:nth-child(2) {
+        transform: translateY(18px);
+      }
+      .crew svg {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+      }
+      .crew small {
+        display: block;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+      /* seksi */
+      section.blok {
+        padding: 72px 0 0;
+      }
+      section.blok h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 800;
+      }
+      section.blok .sub {
+        margin-top: 10px;
+        color: var(--ink-2);
+        max-width: 60ch;
+      }
+      .fitur {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 32px;
+      }
+      .fitur article {
+        background: var(--paper);
+        border: var(--bd);
+        border-radius: var(--r);
+        padding: 22px;
+        box-shadow: 0 5px 0 var(--ink);
+      }
+      .fitur .no {
+        display: inline-grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: var(--bd);
+        border-radius: 50%;
+        background: var(--sage);
+        font: 800 16px var(--head);
+        margin-bottom: 12px;
+      }
+      .fitur article.mvp .no {
+        background: var(--amber);
+      }
+      .fitur h3 {
+        font-size: 24px;
+      }
+      .fitur p {
+        margin-top: 8px;
+        color: var(--ink-2);
+      }
+      .tag {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 2px 10px;
+        border: var(--bd);
+        border-radius: 99px;
+        background: var(--cream);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      /* cara */
+      .langkah {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 32px;
+        counter-reset: n;
+      }
+      .langkah li {
+        counter-increment: n;
+        border: var(--bd);
+        border-radius: var(--r);
+        background: var(--cream);
+        padding: 20px 20px 22px;
+      }
+      .langkah li::before {
+        content: counter(n);
+        display: block;
+        font: 900 48px/1 var(--head);
+        color: var(--forest);
+        margin-bottom: 8px;
+      }
+      .langkah h3 {
+        font-size: 21px;
+      }
+      .langkah p {
+        margin-top: 6px;
+        color: var(--ink-2);
+        font-size: 15px;
+      }
+      /* badge */
+      .badges {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 32px;
+      }
+      .badges li {
+        border: var(--bd);
+        border-radius: var(--r);
+        background: var(--paper);
+        padding: 18px;
+        box-shadow: 0 4px 0 var(--ink);
+      }
+      .badges b {
+        font: 800 22px var(--head);
+        display: block;
+      }
+      .badges span {
+        color: var(--ink-2);
+        font-size: 14px;
+      }
+      .badges li:nth-child(1) {
+        background: #e5ecdf;
+      }
+      .badges li:nth-child(2) {
+        background: var(--cream);
+      }
+      .badges li:nth-child(3) {
+        background: #f3d6ae;
+      }
+      /* fakultas */
+      .fak {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .fak li {
+        border: var(--bd);
+        border-radius: 99px;
+        background: var(--paper);
+        padding: 8px 16px;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .fak li small {
+        font-weight: 500;
+        color: var(--ink-2);
+        margin-left: 4px;
+      }
+      /* penutup */
+      .akhir {
+        margin-top: 80px;
+        background: var(--forest);
+        color: var(--cream);
+        border-top: var(--bd);
+        padding: 64px 0;
+        text-align: center;
+      }
+      .akhir h2 {
+        font-size: clamp(30px, 4.6vw, 52px);
+        font-weight: 900;
+        max-width: 18ch;
+        margin-inline: auto;
+      }
+      .akhir .cta {
+        justify-content: center;
+      }
+      footer {
+        background: var(--deep);
+        color: #b9c7b0;
+        padding: 18px 0;
+        font-size: 13px;
+        text-align: center;
+      }
+      @media (max-width: 899px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        .crew {
+          max-width: 420px;
+        }
+        .fitur,
+        .langkah,
+        .badges {
+          grid-template-columns: 1fr;
+        }
+        .top nav a:not(.btn) {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="#atas" aria-label="SOLID UPNVJ, ke atas">SOLID<b>+</b></a>
+        <nav aria-label="Menu halaman">
+          <a href="#fitur">Fitur</a>
+          <a href="#cara">Cara pakai</a>
+          <a href="#badge">Badge</a>
+          <a class="btn paper" href="index.html" data-app>Masuk</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="atas">
+      <section class="hero" aria-labelledby="judul">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Social Online Link for Inter-Department</p>
+            <h1 id="judul">Kenalan sama anak <em>fakultas sebelah.</em></h1>
+            <p class="lead">
+              Cari teman pakai ID, ngobrol, bikin grup, lalu atur ketemuan. Makin banyak kenalan dari
+              fakultas lain, makin tinggi badge di profilmu.
+            </p>
+            <div class="cta">
+              <a class="btn" href="index.html" data-app>Mulai sekarang</a>
+              <a class="btn paper" href="#fitur">Lihat fiturnya</a>
+            </div>
+          </div>
+          <ul class="crew" id="crew" aria-label="Contoh avatar mahasiswa"></ul>
+        </div>
+      </section>
+
+      <section class="blok" id="fitur" aria-labelledby="h-fitur">
+        <div class="wrap">
+          <h2 id="h-fitur">Empat jurus buat nambah teman</h2>
+          <p class="sub">
+            Tiga fitur utama (bertanda kuning) dan satu fitur pelengkap untuk benar-benar ketemu.
+          </p>
+          <div class="fitur">
+            <article class="mvp">
+              <span class="no" aria-hidden="true">1</span>
+              <h3>Finding people</h3>
+              <p>
+                Cari teman lewat ID atau nama, saring per fakultas, dan lihat saran yang cocok dari
+                minat yang sama. Kirim permintaan, tunggu diterima.
+              </p>
+              <span class="tag">Fitur utama</span>
+            </article>
+            <article class="mvp">
+              <span class="no" aria-hidden="true">2</span>
+              <h3>Chat</h3>
+              <p>
+                Chat pribadi sama teman dan grup pakai kode undangan. Pesan baru muncul tanpa perlu
+                refresh, ada juga ruang 3D gedung UPNVJ buat kumpul.
+              </p>
+              <span class="tag">Fitur utama</span>
+            </article>
+            <article>
+              <span class="no" aria-hidden="true">3</span>
+              <h3>Rencana ketemu</h3>
+              <p>
+                Dari chat langsung bikin rencana: judul, tempat, jam. Teman tinggal pilih ikut atau
+                tidak. Bisa diubah dan dihapus sama yang bikin.
+              </p>
+              <span class="tag">Pelengkap</span>
+            </article>
+            <article class="mvp">
+              <span class="no" aria-hidden="true">4</span>
+              <h3>Badge on profile</h3>
+              <p>
+                Badge di profilmu naik sesuai jumlah fakultas lain di daftar temanmu. Orang lain
+                bisa lihat badge itu saat membuka profilmu.
+              </p>
+              <span class="tag">Fitur utama</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="blok" id="cara" aria-labelledby="h-cara">
+        <div class="wrap">
+          <h2 id="h-cara">Tiga langkah, langsung kenalan</h2>
+          <ol class="langkah">
+            <li>
+              <h3>Daftar dan pilih avatar</h3>
+              <p>Isi nama, ID, fakultas, dan angkatan. Pilih avatar yang paling kamu banget.</p>
+            </li>
+            <li>
+              <h3>Cari dan tambah teman</h3>
+              <p>Lihat kartu &quot;Disarankan buatmu&quot; atau jelajahi per fakultas.</p>
+            </li>
+            <li>
+              <h3>Ngobrol, lalu ketemu</h3>
+              <p>Chat dulu, bikin rencana, dan datang bareng ke tempat yang disepakati.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="blok" id="badge" aria-labelledby="h-badge">
+        <div class="wrap">
+          <h2 id="h-badge">Badge naik kalau pertemananmu lintas fakultas</h2>
+          <p class="sub">Yang dihitung: jumlah fakultas lain (beda dari fakultasmu) di daftar teman.</p>
+          <ul class="badges">
+            <li><b>Kenalan Baru</b><span>Punya teman dari 1 fakultas lain.</span></li>
+            <li><b>Penjelajah</b><span>Punya teman dari 3 fakultas lain.</span></li>
+            <li><b>Satu UPN</b><span>Punya teman dari 6 fakultas lain, berarti semua.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="blok" aria-labelledby="h-fak">
+        <div class="wrap">
+          <h2 id="h-fak">Tujuh fakultas, satu lingkaran</h2>
+          <ul class="fak">
+            <li>FEB <small>Ekonomi dan Bisnis</small></li>
+            <li>FH <small>Hukum</small></li>
+            <li>FIKES <small>Ilmu Kesehatan</small></li>
+            <li>FT <small>Teknik</small></li>
+            <li>FIK <small>Ilmu Komputer</small></li>
+            <li>FK <small>Kedokteran</small></li>
+            <li>FISIP <small>Ilmu Sosial dan Politik</small></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="akhir" aria-labelledby="h-akhir">
+        <div class="wrap">
+          <h2 id="h-akhir">Teman barumu nunggu di fakultas sebelah</h2>
+          <div class="cta">
+            <a class="btn" href="index.html" data-app>Daftar sekarang</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>SOLID UPNVJ · Proyek praktikum Pemrograman Web · Tim TimkuD</footer>
+
+    <script src="assets/js/avatar.js"></script>
+    <script>
+      (function () {
+        var APP_URL = 'index.html';
+        document.querySelectorAll('[data-app]').forEach(function (a) {
+          if (APP_URL) a.href = APP_URL;
+        });
+        var list = document.getElementById('crew');
+        var names = [
+          ['Rina', 'FEB · 2024'],
+          ['Dimas', 'FT · 2023'],
+          ['Sari', 'FIK · 2024'],
+        ];
+        names.forEach(function (n) {
+          var li = document.createElement('li');
+          li.innerHTML = window.Avatar.svg(window.Avatar.random(), { head: true });
+          var t = document.createElement('div');
+          t.textContent = n[0];
+          var s = document.createElement('small');
+          s.textContent = n[1];
+          t.appendChild(s);
+          li.appendChild(t);
+          list.appendChild(li);
+        });
+      })();
+    </script>
+  </body>
+</html>

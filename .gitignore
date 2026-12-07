@@ -1,0 +1,4 @@
+backend/api/config.php
+__pycache__/
+*.log
+.DS_Store
